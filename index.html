@@ -1,0 +1,95 @@
+<html>
+  <head>
+    <style>
+      .item {
+        display: none;
+      }
+      .active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slider_container">
+      <div class="item">
+        <h2>Alhamdulillah</h2>
+      </div>
+
+      <div class="item">
+        <h2>Bismillah</h2>
+      </div>
+      <div class="item active">
+        <h2>sobahanAlloh</h2>
+      </div>
+    </div>
+    <div class="dots">
+      <span
+        class="click"
+        style="
+          border: 2px solid black;
+          height: 20px;
+          width: 20px;
+          border-radius: 50%;
+          display: inline-block;
+          text-align: center;
+          line-height: 20px;
+          cursor: pointer;
+        "
+        >1</span
+      >
+      <span
+        class="click"
+        style="
+          border: 2px solid black;
+          height: 20px;
+          width: 20px;
+          border-radius: 50%;
+          display: inline-block;
+          text-align: center;
+          line-height: 20px;
+          cursor: pointer;
+        "
+        >2</span
+      >
+      <span
+        class="click"
+        style="
+          border: 2px solid black;
+          height: 20px;
+          width: 20px;
+          border-radius: 50%;
+          display: inline-block;
+          text-align: center;
+          line-height: 20px;
+          cursor: pointer;
+        "
+        >3</span
+      >
+    </div>
+    <script>
+      /**
+       * span class diye dormo and addEvenliser click
+       * span value dorbo this.innerText =value pabo
+       * item golo index ma
+       */
+      const click = document.querySelectorAll(".click");
+      const items = document.querySelectorAll(".item");
+      click.forEach((item, index) => {
+        // console.log(item.innerHTML);
+        item.addEventListener("click", function () {
+          // const value = this.innerText;
+
+          // console.log(value);
+          items.forEach((item) => item.classList.remove("active"));
+
+          //add
+          items[index].classList.add("active");
+          click.forEach((d) => (d.style.backgroundColor = "white"));
+          this.style.backgroundColor = "black";
+          this.style.color = "white";
+        });
+        // console.log(item, "item");
+      });
+    </script>
+  </body>
+</html>
